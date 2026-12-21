@@ -1,15 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { PRODUCTS } from '../data/products';
 
-export const useProducts = () => {
-  const [products, setProducts] = useState([]);
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const load = () => { setError(false); setLoading(true); fetch(`${process.env.REACT_APP_BACKEND_URL}/api/products`).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => setProducts(data.products)).catch(() => setError(true)).finally(() => setLoading(false)); };
-  useEffect(() => { load(); }, []);
-  return { products, error, loading, load };
-};
+const PRODUCT_LIST = PRODUCTS.map(p => ({ ...p, image: `${process.env.PUBLIC_URL}${p.image}` }));
+
+export const useProducts = () => ({ products: PRODUCT_LIST, error: false, loading: false, load: () => {} });
 
 export const usePress = () => {
   const [pressed, setPressed] = useState(false);

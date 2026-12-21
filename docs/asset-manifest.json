@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/ramen-dealers-south/static/css/main.6f2be1cb.css",
+    "main.js": "/ramen-dealers-south/static/js/main.6b54c749.js",
+    "static/media/rd_hero.webp": "/ramen-dealers-south/static/media/rd_hero.f8e9e4f5d6297d3324cb.webp",
+    "static/media/rd_factory.webp": "/ramen-dealers-south/static/media/rd_factory.06b34ce763fc2e3f4402.webp",
+    "static/media/rd_castle.webp": "/ramen-dealers-south/static/media/rd_castle.9cf02c9655daa66dad6d.webp",
+    "static/media/rd_hands.webp": "/ramen-dealers-south/static/media/rd_hands.0743e672d0edc228d240.webp",
+    "static/media/rd_sakura.webp": "/ramen-dealers-south/static/media/rd_sakura.b3b84b93ed0748f74581.webp",
+    "index.html": "/ramen-dealers-south/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.6f2be1cb.css",
+    "static/js/main.6b54c749.js"
+  ]
+}

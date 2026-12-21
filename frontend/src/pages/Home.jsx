@@ -8,7 +8,7 @@ const Hero = () => <section className="rd-hero" data-testid="hero-section">
   <div className="rd-hero-art" role="img" aria-label="Рамен с палочками на фоне красного солнца и пагоды"/>
   <div className="rd-steam rd-steam-1" aria-hidden="true"/><div className="rd-steam rd-steam-2" aria-hidden="true"/>
   <div className="rd-hero-content">
-    <div className="rd-hero-brand"><img className="rd-hero-logo" src={LOGO_URL} alt="Логотип Ramen Dealers" data-testid="hero-logo"/><h1 data-testid="hero-title"><img src="/images/rd_title.webp" alt="Ramen Dealers South" fetchPriority="high"/></h1></div>
+    <div className="rd-hero-brand"><img className="rd-hero-logo" src={LOGO_URL} alt="Логотип Ramen Dealers" data-testid="hero-logo"/><h1 data-testid="hero-title"><img src={`${process.env.PUBLIC_URL}/images/rd_title.webp`} alt="Ramen Dealers South" fetchPriority="high"/></h1></div>
     <p className="rd-hero-sub">Традиционные рецепты.<br/>Современные технологии.</p>
     <a href="#production" className="rd-brush" data-testid="hero-learn-more-button">Узнать больше <ArrowRight/></a>
   </div>

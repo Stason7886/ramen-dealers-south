@@ -59,3 +59,10 @@ Future suggestion (not approved): chef tasting/sample request workflow.
 - Price overlay shows only while hovering (desktop) or holding finger (mobile): 350 ₽ за 1 кг + "от 50 кг: 300 ₽/кг" (300 is a placeholder default — confirm with user). "Заказать" opens form with noodle preselected (inside overlay on desktop, under bowl name on touch). Hint "Наведите/Зажмите тарелку…" + pulsing ₽ badges.
 - Footer socials: Telegram, Max, WhatsApp (links are PLACEHOLDERS t.me/, max.ru/, wa.me/). VK & YouTube removed.
 - Tested: iteration_2 — backend 22/22, frontend 100%.
+
+## 2026-12-21 — GitHub Pages fix
+- Cause: GitHub Pages served repo root (source code, no index.html) → 404.
+- Fix: static build in /app/docs (PUBLIC_URL=/ramen-dealers-south, 404.html SPA fallback, .nojekyll). BrowserRouter basename, PUBLIC_URL-prefixed images, products bundled in frontend (src/data/products.js — keep in sync with backend/catalog.py), Clerk only wraps /admin,/sign-in,/sign-up. Admin link hidden in static build (admin only on Emergent).
+- Rebuild command: cd frontend && PUBLIC_URL=/ramen-dealers-south BUILD_PATH=/tmp/ghbuild GENERATE_SOURCEMAP=false yarn build, copy to /app/docs + 404.html + .nojekyll.
+- TODO: after Emergent deploy, rebuild docs with REACT_APP_BACKEND_URL=<production URL> (currently preview URL baked in).
+- Tested: iteration_3 passed.

@@ -1,0 +1,31 @@
+{
+  "summary": "Tested the GitHub Pages static build at http://localhost:8090/ramen-dealers-south/. /tmp/ghsite is the same as /app/docs (checked with diff -r), and .nojekyll and 404.html are there. Home renders fully with no 'Загрузка…' screen: hero logo, title image, all sections and the footer show. The 4 bowl images load at naturalWidth 560, and every local src is under /ramen-dealers-south/images/. No image is broken, no request returns >=400 and there are no console errors. Hovering each bowl shows its price (opacity 1). Header nav-catalog goes to /ramen-dealers-south/catalog, which shows 4 cards with images. nav-production, nav-about and nav-partnership scroll to their sections, also when clicked from /catalog. The header logo goes back home. Opening /catalog and /privacy directly was simulated by serving 404.html, as GitHub Pages would, and both rendered correctly. Lead form: product-order-udon opens the dialog with 'Вас интересует: Удон', and header-lead-button opens it too. One lead submitted from the static origin to the preview backend got 201 {accepted:true} and lead-success showed. The lead was saved in Mongo (notification_status=accepted) and then deleted by _id. With every request to the preview domain blocked through page.route, home and catalog still render fully and the lead form shows lead-error 'Не удалось связаться с сервером…'. Preview regression: home, bowl paths at /images/... (no prefix), the soba hover price '350 ₽ | за 1 кг | от 50 кг: 300 ₽/кг', the lead dialog with the product preselected, and catalog with 4 cards all work. /sign-in loads Clerk (window.Clerk.loaded) and the widget renders. Signing in as the QA admin with a ticket opens the admin dashboard with the leads list (Найдено: 1, counts, rows). Backend pytest: 22/22 pass when run serially (-n 0). Under the default -n 2, tests are flaky because suites race on the shared QA users.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Static build /sign-in and /admin (GitHub Pages)", "issue": "On the static build, /ramen-dealers-south/sign-in loads Clerk (dev key) but the <SignIn/> widget stays empty: 0 inputs after 8s. Likely causes: SignIn path='/sign-in' and forceRedirectUrl='/admin' ignore the basename (the real URL is /ramen-dealers-south/sign-in), and the github.io origin is not set up in the Clerk dev instance. The admin panel will not work on GitHub Pages. Public pages are not affected. Use admin on preview or production, or hide the admin link in the static build.", "selector": "[data-testid=sign-in-widget]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Static build lead submission", "issue": "REACT_APP_BACKEND_URL is baked into docs/static/js as the preview URL (design-to-site-41--5zpnnxwa.preview.emergentagent.com). Preview environments can sleep or be torn down, and then every lead from GitHub Pages fails with 'Не удалось связаться с сервером'. The page still renders. Rebuild docs with the production deployment URL once deployed.", "affected_selectors": ["lead-submit-button", "lead-error"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_public_api.py", "/app/backend/tests/test_authz_admin.py", "/app/backend/tests/test_leads_mocked.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Before the user switches Pages to /docs: rebuild /app/docs with REACT_APP_BACKEND_URL set to the production backend, not the preview URL, so leads keep working",
+    "Optional: on the static build, hide or redirect /admin and /sign-in, or pass basename-aware path and redirect URLs to Clerk SignIn and SignUp, and add the github.io origin in Clerk",
+    "Optional: GitHub Pages serves deep links (/catalog, /privacy) through 404.html with HTTP status 404. Users see the right content, but search engines treat these pages as 404. Acceptable for an SPA; mention it to the user if SEO matters"
+  ],
+  "critical_code_review_comments": [
+    "The header and hero logo come from customer-assets-gfyr7b9c.emergentagent.net, an external host. If those assets expire, the GitHub Pages site loses its logo. Bundle the logo into public/images like the other images.",
+    "Home.jsx Bowl uses product.image while Catalog.jsx adds the PUBLIC_URL prefix in PRODUCT_LIST. It works because Home takes its list from Catalog, but the prefixing should live in data/products.js to avoid drift.",
+    "Test hygiene: test_authz_admin.py and the users/roles tests change the same QA users' roles in different modules. Under xdist -n 2 loadscope they race, so test_member_403 saw 200 and the pagination test failed. Put the role-mutating tests in one module, or use separate QA users."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (22/22 serial; flaky under -n 2 because of shared QA role state)", "frontend": "100% for the requested static and preview flows; static admin/sign-in does not work (out of scope, LOW)"},
+  "flaky_tests": ["test_authz_admin.py::TestAuthMatrix::test_member_403 and TestAdminLeads::test_list_search_filter_pagination fail under -n 2 because another module changes the QA users' roles at the same time. They pass 2/2 when run serially. One full serial run also hit a single ConnectTimeout to the preview URL (network)."],
+  "seed_data_creation": "One lead (TEST_Static Co, test_static_1797876277@example.com) was created through the static build and deleted by _id. QA users are unchanged (admin=admin, member=member).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Static site: cd /tmp/ghsite && nohup python3 -m http.server 8090 &. python http.server does not serve 404.html, so simulate a deep link with page.route(...).fulfill(body=open('/app/docs/404.html').read()). To simulate the backend being unreachable, block **/design-to-site-41--5zpnnxwa.preview.emergentagent.com/**. For admin UI sign-in, create a ticket with conftest.bapi('/sign_in_tokens') and save it to /tmp/clerk_ticket_admin. Run pytest with -n 0 for reliable results."
+}

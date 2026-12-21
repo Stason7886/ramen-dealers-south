@@ -43,7 +43,7 @@ export const Footer = ({ onLead }) => <footer className="rd-footer" id="contacts
     <nav className="rd-footer-nav" aria-label="Навигация в подвале"><NavItems onLead={onLead} prefix="footer-nav" pathname=""/></nav>
     <span className="rd-vr" aria-hidden="true"/>
     <div className="rd-socials">{SOCIALS.map(([name, href, Icon, id]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} data-testid={`social-${id}`}><Icon/></a>)}</div>
-    <div className="rd-footer-copy"><span>© {new Date().getFullYear()} Ramen Dealers. Все права защищены</span><span><Link to="/privacy" data-testid="privacy-link">Политика конфиденциальности</Link><Link to="/admin" aria-label="Вход для администратора" data-testid="admin-link"><Lock size={11}/></Link></span></div>
+    <div className="rd-footer-copy"><span>© {new Date().getFullYear()} Ramen Dealers. Все права защищены</span><span><Link to="/privacy" data-testid="privacy-link">Политика конфиденциальности</Link>{!process.env.PUBLIC_URL && <Link to="/admin" aria-label="Вход для администратора" data-testid="admin-link"><Lock size={11}/></Link>}</span></div>
   </div>
 </footer>;
 

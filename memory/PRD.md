@@ -50,3 +50,7 @@ Future suggestion (not approved): chef tasting/sample request workflow.
 - Inner pages recoloured to neutral black/red, font sizes raised. Fonts: PT Serif + Roboto Condensed + Noto Serif JP.
 - Tested: iteration_1 — backend 21/21, frontend 100% functional.
 - Pending from user: real social links (Telegram/VK/YouTube currently generic platform URLs), real contacts.
+
+## 2026-12-21 — User logo + prices
+- User's own logo (public asset URL, LOGO_URL in Site.jsx) placed left of hero "Ramen Dealers south" lettering; header shows logo + "RAMEN DEALERS / SOUTH" (hidden at top of home, appears on scroll); footer shows "RAMEN DEALERS SOUTH".
+- Clicking bowls (home) and catalog images no longer opens lead form; toggles price badge "350 ₽ / 1 кг" (price/unit in backend/catalog.py). "Запросить условия" on catalog page still opens form.

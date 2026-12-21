@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Gem, Leaf, Cog, Handshake } from 'lucide-react';
 import { useProducts } from './Catalog';
+import { LOGO_URL } from '../components/Site';
 
 const Hero = () => <section className="rd-hero" data-testid="hero-section">
   <div className="rd-hero-art" role="img" aria-label="Рамен с палочками на фоне красного солнца и пагоды"/>
   <div className="rd-steam rd-steam-1" aria-hidden="true"/><div className="rd-steam rd-steam-2" aria-hidden="true"/>
-  <div className="rd-hero-vertical" aria-hidden="true"><span>ラーメン</span><i className="rd-hanko">麺</i></div>
   <div className="rd-hero-content">
-    <h1 data-testid="hero-title"><img src="/images/rd_title.webp" alt="Ramen Dealers South" fetchPriority="high"/></h1>
+    <div className="rd-hero-brand"><img className="rd-hero-logo" src={LOGO_URL} alt="Логотип Ramen Dealers" data-testid="hero-logo"/><h1 data-testid="hero-title"><img src="/images/rd_title.webp" alt="Ramen Dealers South" fetchPriority="high"/></h1></div>
     <p className="rd-hero-sub">Традиционные рецепты.<br/>Современные технологии.</p>
     <a href="#production" className="rd-brush" data-testid="hero-learn-more-button">Узнать больше <ArrowRight/></a>
   </div>
@@ -31,20 +31,27 @@ const Production = () => {
   </section>;
 };
 
-const Bowls = ({ onLead }) => {
-  const { products, error, loading, load } = useProducts();
-  if (error) return <div className="rd-bowls-error" role="alert" data-testid="products-error">Не удалось загрузить каталог. <button className="rd-pill rd-pill-sm" onClick={load} data-testid="products-retry-button">Повторить <ArrowRight/></button></div>;
-  return <div className="rd-bowls" data-testid="product-grid">{loading ? [0, 1, 2, 3].map(i => <div className="rd-bowl is-loading" key={i}/>) : products.map(p => <button className="rd-bowl" key={p.id} onClick={() => onLead(p.id)} aria-label={`Запросить условия: ${p.name}`} data-testid={`product-card-${p.id}`}><img src={p.image} alt={p.name} loading="lazy"/><span>{p.name}</span></button>)}</div>;
+const Price = ({ product }) => <span className="rd-price" data-testid={`product-price-${product.id}`}><b>{product.price} ₽</b> / {product.unit}</span>;
+
+const Bowl = ({ product }) => {
+  const [open, setOpen] = useState(false);
+  return <button className={`rd-bowl ${open ? 'is-open' : ''}`} onClick={() => setOpen(!open)} aria-pressed={open} aria-label={`${product.name}: показать цену`} data-testid={`product-card-${product.id}`}><span className="rd-bowl-visual"><img src={product.image} alt={product.name} loading="lazy"/>{open && <Price product={product}/>}</span><span className="rd-bowl-name">{product.name}</span></button>;
 };
 
-const CatalogBand = ({ onLead }) => <section className="rd-band rd-catalog" id="products" data-testid="catalog-section">
+const Bowls = () => {
+  const { products, error, loading, load } = useProducts();
+  if (error) return <div className="rd-bowls-error" role="alert" data-testid="products-error">Не удалось загрузить каталог. <button className="rd-pill rd-pill-sm" onClick={load} data-testid="products-retry-button">Повторить <ArrowRight/></button></div>;
+  return <div className="rd-bowls" data-testid="product-grid">{loading ? [0, 1, 2, 3].map(i => <div className="rd-bowl is-loading" key={i}/>) : products.map(p => <Bowl key={p.id} product={p}/>)}</div>;
+};
+
+const CatalogBand = () => <section className="rd-band rd-catalog" id="products" data-testid="catalog-section">
   <div className="rd-catalog-text">
     <span className="rd-label">Каталог продукции</span>
     <h2>Разнообразие<br/>японской лапши</h2>
     <p className="rd-copy">Рамен, удон, соба и другие виды лапши<br/>для ресторанов, кафе и домашней кухни.</p>
     <Link to="/catalog" className="rd-pill rd-pill-sm" data-testid="full-catalog-button">Весь каталог <ArrowRight/></Link>
   </div>
-  <Bowls onLead={onLead}/>
+  <Bowls/>
   <div className="rd-catalog-sakura" aria-hidden="true"/>
 </section>;
 
@@ -84,5 +91,5 @@ export default function Home({ onLead }) {
     nodes.forEach(n => { n.classList.add('rd-reveal'); observer.observe(n); });
     return () => observer.disconnect();
   }, []);
-  return <main className="rd-home"><Hero/><Production/><CatalogBand onLead={onLead}/><About/><Partnership onLead={onLead}/></main>;
+  return <main className="rd-home"><Hero/><Production/><CatalogBand/><About/><Partnership onLead={onLead}/></main>;
 }

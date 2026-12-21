@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, X, Lock } from 'lucide-react';
 
-export const Brand = () => <Link className="rd-brand" to="/" aria-label="Ramen Dealers South — главная" data-testid="header-logo"><img src="/images/rd_logo.webp" alt="Ramen Dealers"/></Link>;
+export const LOGO_URL = 'https://customer-assets-gfyr7b9c.emergentagent.net/job_design-to-site-41--5zpnnxwa/artifacts/2fc294a95180bb21_ramen_dealers_logo_white.webp';
+
+export const Brand = () => <Link className="rd-brand" to="/" aria-label="Ramen Dealers South — главная" data-testid="header-logo"><img src={LOGO_URL} alt="Ramen Dealers"/><span className="rd-brand-name">RAMEN DEALERS<small>SOUTH</small></span></Link>;
 
 const LINKS = [['Продукция', '/catalog', 'catalog'], ['О производстве', '/#production', 'production'], ['О компании', '/#about', 'about'], ['Сотрудничество', '/#partnership', 'partnership']];
 
@@ -18,7 +20,7 @@ export const Header = ({ onLead }) => {
   useEffect(() => { setOpen(false); if (hash) { const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 120); return () => clearTimeout(t); } window.scrollTo(0, 0); }, [pathname, hash]);
   useEffect(() => { const f = () => setScrolled(window.scrollY > 40); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
   useEffect(() => { const esc = (e) => e.key === 'Escape' && setOpen(false); window.addEventListener('keydown', esc); return () => window.removeEventListener('keydown', esc); }, []);
-  return <header className={`rd-header ${scrolled || open || pathname !== '/' ? 'is-solid' : ''}`} data-testid="site-header">
+  return <header className={`rd-header ${pathname === '/' ? 'rd-home-header' : ''} ${scrolled || open || pathname !== '/' ? 'is-solid' : 'is-top'}`} data-testid="site-header">
     <div className="rd-header-inner">
       <Brand/><span className="rd-header-divider" aria-hidden="true"/>
       <nav className="rd-nav" aria-label="Основная навигация"><NavItems onLead={onLead} prefix="nav" pathname={pathname}/></nav>
@@ -36,7 +38,7 @@ const SOCIALS = [['Telegram', 'https://t.me/', Telegram], ['ВКонтакте',
 
 export const Footer = ({ onLead }) => <footer className="rd-footer" id="contacts" data-testid="site-footer">
   <div className="rd-footer-inner">
-    <Link to="/" className="rd-footer-brand" data-testid="footer-logo"><img src="/images/rd_logo.webp" alt=""/><span>RAMEN<br/>DEALERS</span></Link>
+    <Link to="/" className="rd-footer-brand" data-testid="footer-logo"><img src={LOGO_URL} alt=""/><span>RAMEN<br/>DEALERS<small>SOUTH</small></span></Link>
     <span className="rd-vr" aria-hidden="true"/>
     <nav className="rd-footer-nav" aria-label="Навигация в подвале"><NavItems onLead={onLead} prefix="footer-nav" pathname=""/></nav>
     <span className="rd-vr" aria-hidden="true"/>

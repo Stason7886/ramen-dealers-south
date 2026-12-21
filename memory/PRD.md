@@ -42,3 +42,11 @@ P0: finish/test approved MVP.
 P1 phase 2: separate company, production, contact pages; editable site content.
 P2 phase 3: store, cart, online payment, customer accounts. Deferred, do not implement in MVP.
 Future suggestion (not approved): chef tasting/sample request workflow.
+
+## 2026-12-21 — Landing redesign to match mockup 1:1
+- Rebuilt home (Home.jsx, Site.jsx, src/Landing.css) to mirror the uploaded mockup: round badge logo, transparent→solid header, brush "RAMEN DEALERS south" title, red sun/pagoda ramen hero, Production band with 3 red icon features, Catalog band with 4 bowls (from /api/products), About band with castle + 品質 kanji + hanko, Partnership band with hands photo, compact footer with socials.
+- Mobile follows mockup: burger, circle-arrow production toggle, 2x2 bowls, red brush partnership banner.
+- New assets: public/images/rd_logo.webp, rd_title.webp, rd_bowl_*.webp; src/assets/rd_hero/factory/castle/hands/sakura.webp (AI-recreated from mockup).
+- Inner pages recoloured to neutral black/red, font sizes raised. Fonts: PT Serif + Roboto Condensed + Noto Serif JP.
+- Tested: iteration_1 — backend 21/21, frontend 100% functional.
+- Pending from user: real social links (Telegram/VK/YouTube currently generic platform URLs), real contacts.

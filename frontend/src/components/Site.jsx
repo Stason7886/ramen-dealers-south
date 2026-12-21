@@ -45,4 +45,3 @@ export const Footer = ({ onLead }) => <footer className="rd-footer" id="contacts
   </div>
 </footer>;
 
-export const SectionLabel = ({ number, children }) => <div className="section-label"><span>{children}</span><span className="section-number">/ {number}</span></div>;

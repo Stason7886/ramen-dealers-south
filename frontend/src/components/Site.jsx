@@ -1,21 +1,48 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, X, Soup } from 'lucide-react';
+import { ArrowRight, Menu, X, Lock } from 'lucide-react';
 
-export const Brand = ({ footer = false }) => <Link className="brand" to="/" aria-label="Ramen Dealers South — главная" data-testid={footer ? 'footer-logo' : 'header-logo'}><span className="brand-mark"><Soup strokeWidth={1.15}/><span>RAMEN</span></span><span className="brand-type">RAMEN DEALERS<small>S O U T H</small></span></Link>;
+export const Brand = () => <Link className="rd-brand" to="/" aria-label="Ramen Dealers South — главная" data-testid="header-logo"><img src="/images/rd_logo.webp" alt="Ramen Dealers"/></Link>;
 
-const links = [['Продукция', '/catalog', 'catalog'], ['О производстве', '/#production', 'production'], ['О компании', '/#about', 'about'], ['Сотрудничество', '/#partnership', 'partnership'], ['Контакты', '/#contacts', 'contacts']];
+const LINKS = [['Продукция', '/catalog', 'catalog'], ['О производстве', '/#production', 'production'], ['О компании', '/#about', 'about'], ['Сотрудничество', '/#partnership', 'partnership']];
+
+const NavItems = ({ onLead, prefix, pathname, onPick }) => <>
+  {LINKS.map(([title, href, key]) => <Link className={pathname === href ? 'active' : ''} to={href} key={key} onClick={onPick} data-testid={`${prefix}-${key}`}>{title}</Link>)}
+  <button onClick={() => { onPick?.(); onLead(); }} data-testid={`${prefix}-contacts`}>Контакты</button>
+</>;
 
 export const Header = ({ onLead }) => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
   useEffect(() => { setOpen(false); if (hash) { const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 120); return () => clearTimeout(t); } window.scrollTo(0, 0); }, [pathname, hash]);
-  useEffect(() => { const escape = (e) => { if (e.key === 'Escape') setOpen(false); }; window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, []);
-  return <header className="site-header"><div className="container header-inner"><Brand/><nav className="desktop-nav" aria-label="Основная навигация">{links.map(([title, href, key]) => <Link className={pathname === href ? 'active' : ''} to={href} key={key} data-testid={`nav-${key}`}>{title}</Link>)}</nav><button className="brush-button header-cta" onClick={() => onLead()} data-testid="header-lead-button">Оставить заявку <ArrowUpRight size={17}/></button><button className="mobile-toggle" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)} data-testid="mobile-menu-toggle">{open ? <X/> : <Menu/>}</button></div>{open && <nav className="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" data-testid="mobile-navigation">{links.map(([title, href, key]) => <Link to={href} key={key} onClick={() => setOpen(false)} data-testid={`mobile-nav-${key}`}>{title}<ArrowUpRight size={18}/></Link>)}<button className="brush-button" onClick={() => { setOpen(false); onLead(); }} data-testid="mobile-lead-button">Оставить заявку <ArrowUpRight size={18}/></button></nav>}</header>;
+  useEffect(() => { const f = () => setScrolled(window.scrollY > 40); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
+  useEffect(() => { const esc = (e) => e.key === 'Escape' && setOpen(false); window.addEventListener('keydown', esc); return () => window.removeEventListener('keydown', esc); }, []);
+  return <header className={`rd-header ${scrolled || open || pathname !== '/' ? 'is-solid' : ''}`} data-testid="site-header">
+    <div className="rd-header-inner">
+      <Brand/><span className="rd-header-divider" aria-hidden="true"/>
+      <nav className="rd-nav" aria-label="Основная навигация"><NavItems onLead={onLead} prefix="nav" pathname={pathname}/></nav>
+      <button className="rd-pill rd-header-cta" onClick={() => onLead()} data-testid="header-lead-button">Оставить заявку <ArrowRight/></button>
+      <button className="rd-burger" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} onClick={() => setOpen(!open)} data-testid="mobile-menu-toggle">{open ? <X/> : <Menu/>}</button>
+    </div>
+    {open && <nav className="rd-mobile-nav" aria-label="Мобильная навигация" data-testid="mobile-navigation"><NavItems onLead={onLead} prefix="mobile-nav" pathname={pathname} onPick={() => setOpen(false)}/><button className="rd-pill" onClick={() => { setOpen(false); onLead(); }} data-testid="mobile-lead-button">Оставить заявку <ArrowRight/></button></nav>}
+  </header>;
 };
 
-export const Footer = ({ onLead }) => <footer className="site-footer" id="contacts"><div className="container"><div className="footer-main"><Brand footer/><div className="footer-message"><span className="eyebrow">ДАВАЙТЕ СОЗДАВАТЬ ВКУСНОЕ</span><p>Ваш следующий шаг —<br/>наша общая история.</p></div><button className="outline-button" onClick={() => onLead()} data-testid="footer-contact-button">Связаться с нами <ArrowUpRight size={17}/></button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Ramen Dealers South</span><Link to="/privacy" data-testid="privacy-link">Обработка персональных данных</Link><Link to="/admin" data-testid="admin-link">Для администратора <ArrowUpRight size={12}/></Link></div></div></footer>;
+const Telegram = () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.7c-1.1.4-1 1.9.1 2.2l4.5 1.4 1.7 5.4c.3.9 1.4 1.1 2 .4l2.5-2.4 4.7 3.4c.8.6 1.9.1 2.1-.8l3-14.6c.2-1.1-.9-2-2.1-1.5ZM9.6 14.2l8.6-7.4-7 8.6-.3 3-1.3-4.2Z"/></svg>;
+const VK = () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 18.5C6.4 18.5 2.7 14.1 2.5 6.8h3.2c.1 5.4 2.5 7.6 4.4 8.1V6.8h3v4.6c1.9-.2 3.8-2.3 4.5-4.6h3c-.5 2.9-2.6 5-4.1 5.8 1.5.7 3.9 2.5 4.8 5.9h-3.3c-.7-2.2-2.5-3.9-4.9-4.2v4.2h-.3Z"/></svg>;
+const YouTube = () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12c0 1.6.1 3.2.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8ZM9.8 15.3V8.7l5.8 3.3-5.8 3.3Z"/></svg>;
+const SOCIALS = [['Telegram', 'https://t.me/', Telegram], ['ВКонтакте', 'https://vk.com/', VK], ['YouTube', 'https://youtube.com/', YouTube]];
+
+export const Footer = ({ onLead }) => <footer className="rd-footer" id="contacts" data-testid="site-footer">
+  <div className="rd-footer-inner">
+    <Link to="/" className="rd-footer-brand" data-testid="footer-logo"><img src="/images/rd_logo.webp" alt=""/><span>RAMEN<br/>DEALERS</span></Link>
+    <span className="rd-vr" aria-hidden="true"/>
+    <nav className="rd-footer-nav" aria-label="Навигация в подвале"><NavItems onLead={onLead} prefix="footer-nav" pathname=""/></nav>
+    <span className="rd-vr" aria-hidden="true"/>
+    <div className="rd-socials">{SOCIALS.map(([name, href, Icon]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} data-testid={`social-${href.split('/')[2].split('.')[0]}`}><Icon/></a>)}</div>
+    <div className="rd-footer-copy"><span>© {new Date().getFullYear()} Ramen Dealers. Все права защищены</span><span><Link to="/privacy" data-testid="privacy-link">Политика конфиденциальности</Link><Link to="/admin" aria-label="Вход для администратора" data-testid="admin-link"><Lock size={11}/></Link></span></div>
+  </div>
+</footer>;
 
 export const SectionLabel = ({ number, children }) => <div className="section-label"><span>{children}</span><span className="section-number">/ {number}</span></div>;
-
-export const Sakura = () => <svg className="sakura" viewBox="0 0 520 300" fill="none" aria-hidden="true"><path d="M520 24C407 46 424 98 341 115C280 128 249 180 184 187C120 194 97 234 35 243M427 75L370 30L324 22M341 115L326 64M280 145L216 100L165 92M184 187L156 151M445 66L451 134L493 162M235 165L242 229L205 263" stroke="#59514b" strokeWidth="5"/>{[[370,30],[326,64],[324,22],[216,100],[165,92],[156,151],[451,134],[493,162],[242,229],[205,263],[84,227],[290,140],[388,95]].map(([x,y],i) => <g key={i} transform={`translate(${x} ${y}) rotate(${i*27})`}>{[0,72,144,216,288].map(a => <ellipse key={a} cx="0" cy="-7" rx="5" ry="8" fill={i%3 ? '#a63b35' : '#c86761'} transform={`rotate(${a})`}/>)}<circle r="2.5" fill="#dbb68d"/></g>)}</svg>;

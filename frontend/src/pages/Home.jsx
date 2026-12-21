@@ -1,23 +1,88 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Diamond, Factory, Handshake, Leaf, MoveUpRight } from 'lucide-react';
-import { SectionLabel, Sakura } from '../components/Site';
-import { CatalogPreview } from './Catalog';
+import { ArrowRight, Gem, Leaf, Cog, Handshake } from 'lucide-react';
+import { useProducts } from './Catalog';
 
-const Hero = () => <section className="hero"><div className="hero-atmosphere" aria-hidden="true"><div className="red-sun"/><img className="hero-temple" src="/images/hero_pagoda.jpg" alt=""/><Sakura/><span className="hero-japanese">本物の味</span></div><div className="container hero-inner"><div className="hero-copy"><div className="hero-eyebrow"><span/>ЯПОНСКАЯ ЛАПША. СОБСТВЕННОЕ ПРОИЗВОДСТВО.</div><h1 data-testid="hero-title">Ramen<br/>Dealers <em>South</em><span className="title-period">.</span></h1><div className="hero-caption"><span className="red-rule"/><p>Традиционные рецепты.<br/>Современные технологии.</p></div><Link to="/#production" className="outline-button hero-button" data-testid="hero-learn-more-button">Откройте настоящий вкус <ArrowUpRight size={18}/></Link></div><div className="hero-food"><img src="/images/catalog_ramen.jpg" alt="Японский рамен с яйцом, зеленью и лапшой" fetchPriority="high"/><div className="steam steam-one"/><div className="steam steam-two"/><span className="food-caption">ИСКУССТВО В КАЖДОЙ НИТИ</span><div className="hanko" aria-label="Японское вдохновение">麺<span>NOODLE<br/>CULTURE</span></div></div><div className="hero-bottom"><a href="#production" data-testid="hero-scroll-button"><ArrowDown size={14}/> ЛИСТАЙТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ</a><span>日本の伝統 <i/> ЮЖНЫЙ ХАРАКТЕР</span></div></div></section>;
+const Hero = () => <section className="rd-hero" data-testid="hero-section">
+  <div className="rd-hero-art" role="img" aria-label="Рамен с палочками на фоне красного солнца и пагоды"/>
+  <div className="rd-steam rd-steam-1" aria-hidden="true"/><div className="rd-steam rd-steam-2" aria-hidden="true"/>
+  <div className="rd-hero-vertical" aria-hidden="true"><span>ラーメン</span><i className="rd-hanko">麺</i></div>
+  <div className="rd-hero-content">
+    <h1 data-testid="hero-title"><img src="/images/rd_title.webp" alt="Ramen Dealers South" fetchpriority="high"/></h1>
+    <p className="rd-hero-sub">Традиционные рецепты.<br/>Современные технологии.</p>
+    <a href="#production" className="rd-brush" data-testid="hero-learn-more-button">Узнать больше <ArrowRight/></a>
+  </div>
+</section>;
 
-const Production = () => <section className="production section-space" id="production"><div className="container"><SectionLabel number="01">ПРОИЗВОДСТВО</SectionLabel><div className="production-grid"><div className="production-image"><img src="/images/factory_production.jpg" alt="Процесс изготовления и сушки лапши — иллюстрация" loading="lazy"/><div className="image-corner"/><span className="image-index">01 — ОТ ТЕСТА ДО СОВЕРШЕНСТВА</span></div><div className="production-copy"><h2 className="section-title">Японские технологии.<br/><em>Внимание к каждой детали.</em></h2><p>Современное оборудование и традиционные рецептуры — идеальное сочетание для создания настоящей японской лапши.</p><p className="secondary-copy">Мы заботимся об основе, чтобы вы могли сосредоточиться на главном — вкусе вашего блюда.</p><details className="story-details" data-testid="production-details"><summary data-testid="production-details-toggle">Больше о производстве <ArrowUpRight size={17}/></summary><p>От замеса теста до готовой лапши: важны текстура, толщина и стабильность результата. Расскажите, какие блюда вы готовите, — обсудим подходящий ассортимент и формат поставки.</p></details></div></div><div className="quality-strip">{[[Diamond,'Высокое качество','Внимание к каждой партии'],[Leaf,'Натуральный состав','Сила простых ингредиентов'],[Factory,'Собственное производство','От рецептуры до готовой лапши']].map(([Icon,title,text]) => <div className="quality-item" key={title}><Icon strokeWidth={1.2} size={31}/><div><h3>{title}</h3><p>{text}</p></div></div>)}</div></div></section>;
+const FEATURES = [[Gem, 'Высокое', 'качество'], [Leaf, 'Натуральный', 'состав'], [Cog, 'Собственное', 'производство']];
 
-const About = () => <section className="about section-space" id="about"><div className="container"><SectionLabel number="03">О КОМПАНИИ</SectionLabel><div className="about-grid"><div className="about-copy"><h2 className="section-title">Традиции Японии.<br/><em>Качество сегодня.</em></h2><p>Ramen Dealers — это культура японской лапши, которую мы делаем ближе.</p><p className="secondary-copy">Уважаем традиционные рецепты. Работаем с современными технологиями. И верим, что по-настоящему вкусное блюдо начинается с правильной основы.</p><details className="story-details" data-testid="about-details"><summary data-testid="about-details-toggle">Узнать о нас <ArrowUpRight size={17}/></summary><p>Мы объединяем страсть к японской кухне и внимательный подход к производству. Для ресторанов, кафе и тех, кто хочет создавать собственные гастрономические истории.</p></details></div><div className="about-image"><img src="/images/hero_pagoda.jpg" alt="Традиционный японский храм" loading="lazy"/><span className="about-kanji" aria-hidden="true">品質</span><span className="small-hanko" aria-hidden="true">南部</span></div></div></div></section>;
+const Production = () => {
+  const [more, setMore] = useState(false);
+  return <section className={`rd-band rd-production ${more ? 'is-open' : ''}`} id="production" data-testid="production-section">
+    <div className="rd-production-img" role="img" aria-label="Линия производства японской лапши"/>
+    <div className="rd-production-text">
+      <span className="rd-label">Производство</span>
+      <div className="rd-heading-row"><h2>Японские технологии<br/>и контроль качества</h2><button className="rd-circle" onClick={() => setMore(!more)} aria-expanded={more} aria-label="Подробнее о производстве" data-testid="production-more-mobile-button"><ArrowRight/></button></div>
+      <p className="rd-copy">Современное оборудование и традиционные рецептуры — идеальное сочетание для создания настоящей японской лапши.</p>
+      {more && <p className="rd-copy rd-more" data-testid="production-more-text">От замеса теста до готовой лапши мы контролируем текстуру, толщину и стабильность каждой партии. Расскажите о ваших блюдах — подберём ассортимент и формат поставки.</p>}
+      <button className="rd-pill rd-pill-sm" onClick={() => setMore(!more)} aria-expanded={more} data-testid="production-learn-more-button">{more ? 'Свернуть' : 'Узнать больше'} <ArrowRight/></button>
+    </div>
+    <ul className="rd-features">{FEATURES.map(([Icon, a, b]) => <li key={a} data-testid={`feature-${b}`}><span className="rd-feature-icon"><Icon strokeWidth={1.8}/></span><span>{a}<br/>{b}</span></li>)}</ul>
+  </section>;
+};
 
-const Partnership = ({ onLead }) => <section className="partnership-section section-space" id="partnership"><div className="container"><SectionLabel number="04">СОТРУДНИЧЕСТВО</SectionLabel><div className="partnership-panel"><div className="partnership-art" aria-hidden="true"><Handshake strokeWidth={.85}/><span>共に</span></div><div className="partnership-copy"><span className="eyebrow">ХОРОШИЙ ВКУС ОБЪЕДИНЯЕТ</span><h2>Вкусное партнёрство.<br/>Сильный бизнес.</h2><p>Для ресторанов, кафе, магазинов и дистрибьюторов.<br/>Давайте создадим вашу историю вместе.</p><button className="white-button" onClick={() => onLead()} data-testid="partnership-lead-button">Стать партнёром <MoveUpRight size={18}/></button></div><span className="partnership-word" aria-hidden="true">SOUTH</span></div></div></section>;
+const Bowls = ({ onLead }) => {
+  const { products, error, loading, load } = useProducts();
+  if (error) return <div className="rd-bowls-error" role="alert" data-testid="products-error">Не удалось загрузить каталог. <button className="rd-pill rd-pill-sm" onClick={load} data-testid="products-retry-button">Повторить <ArrowRight/></button></div>;
+  return <div className="rd-bowls" data-testid="product-grid">{loading ? [0, 1, 2, 3].map(i => <div className="rd-bowl is-loading" key={i}/>) : products.map(p => <button className="rd-bowl" key={p.id} onClick={() => onLead(p.id)} aria-label={`Запросить условия: ${p.name}`} data-testid={`product-card-${p.id}`}><img src={p.image} alt={p.name} loading="lazy"/><span>{p.name}</span></button>)}</div>;
+};
+
+const CatalogBand = ({ onLead }) => <section className="rd-band rd-catalog" id="products" data-testid="catalog-section">
+  <div className="rd-catalog-text">
+    <span className="rd-label">Каталог продукции</span>
+    <h2>Разнообразие<br/>японской лапши</h2>
+    <p className="rd-copy">Рамен, удон, соба и другие виды лапши<br/>для ресторанов, кафе и домашней кухни.</p>
+    <Link to="/catalog" className="rd-pill rd-pill-sm" data-testid="full-catalog-button">Весь каталог <ArrowRight/></Link>
+  </div>
+  <Bowls onLead={onLead}/>
+  <div className="rd-catalog-sakura" aria-hidden="true"/>
+</section>;
+
+const About = () => {
+  const [more, setMore] = useState(false);
+  return <section className="rd-band rd-about" id="about" data-testid="about-section">
+    <div className="rd-about-img" role="img" aria-label="Японский замок у подножия гор и цветущая сакура"/>
+    <div className="rd-about-text">
+      <span className="rd-label">О компании</span>
+      <h2>Традиции Японии.<br/>Качество сегодня.</h2>
+      <p className="rd-copy">RAMEN DEALERS — это производство японской лапши, основанное на вековых традициях и современных технологиях.</p>
+      {more && <p className="rd-copy rd-more" data-testid="about-more-text">Мы объединяем любовь к японской кухне и внимательный подход к производству — для ресторанов, кафе, магазинов и всех, кто ценит настоящий вкус.</p>}
+      <button className="rd-pill rd-pill-sm" onClick={() => setMore(!more)} aria-expanded={more} data-testid="about-learn-more-button">{more ? 'Свернуть' : 'Узнать о нас'} <ArrowRight/></button>
+    </div>
+    <div className="rd-about-kanji" aria-hidden="true"><span>品質</span><i className="rd-hanko">麺</i></div>
+  </section>;
+};
+
+const Partnership = ({ onLead }) => <section className="rd-band rd-partner" id="partnership" data-testid="partnership-section">
+  <div className="rd-partner-text">
+    <span className="rd-label">Сотрудничество</span>
+    <h2>Выгодные условия<br/>для вашего бизнеса</h2>
+    <p className="rd-copy">Поставки для ресторанов, кафе, магазинов<br/>и дистрибьюторов по всей России.</p>
+  </div>
+  <button className="rd-pill rd-partner-cta" onClick={() => onLead()} data-testid="partnership-lead-button">Стать партнёром <ArrowRight/></button>
+  <div className="rd-partner-img" role="img" aria-label="Руки повара посыпают мукой свежую лапшу"/>
+  <div className="rd-partner-mobile">
+    <div className="rd-partner-brush"><Handshake strokeWidth={1.5}/><div><strong>Сотрудничество</strong><span>Выгодные условия<br/>для вашего бизнеса</span></div></div>
+    <button className="rd-pill" onClick={() => onLead()} data-testid="partnership-mobile-lead-button">Стать партнёром <ArrowRight/></button>
+  </div>
+</section>;
 
 export default function Home({ onLead }) {
   useEffect(() => {
-    const nodes = document.querySelectorAll('.section-space > .container');
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); } }), { threshold: 0.06 });
-    nodes.forEach(node => { node.classList.add('reveal-ready'); observer.observe(node); });
+    const nodes = document.querySelectorAll('.rd-band');
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); observer.unobserve(e.target); } }), { threshold: 0.12 });
+    nodes.forEach(n => { n.classList.add('rd-reveal'); observer.observe(n); });
     return () => observer.disconnect();
   }, []);
-  return <main><Hero/><Production/><CatalogPreview onLead={onLead}/><About/><Partnership onLead={onLead}/></main>;
+  return <main className="rd-home"><Hero/><Production/><CatalogBand onLead={onLead}/><About/><Partnership onLead={onLead}/></main>;
 }

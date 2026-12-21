@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500&display=swap');
 
-:root { --ink:#101110; --surface:#191a18; --paper:#f0ede5; --muted:#a7a7a0; --red:#dc3634; --line:#ffffff1a; --serif:'Cormorant Garamond',Georgia,serif; }
-html { scroll-behavior:smooth; scroll-padding-top:105px; }
-body { background:var(--ink); color:var(--paper); font-family:'Manrope',sans-serif; font-size:14px; line-height:1.7; }
+:root { --ink:#080808; --surface:#141414; --paper:#f2f2f2; --muted:#a9a9a9; --red:#e0241b; --line:#ffffff1a; --serif:'PT Serif',Georgia,serif; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { background:var(--ink); color:var(--paper); font-family:'Roboto Condensed',sans-serif; font-size:14px; line-height:1.7; }
 * { box-sizing:border-box; }
 button,a,input,select,textarea,summary { -webkit-tap-highlight-color:transparent; }
 button,a { transition:color .2s,background-color .2s,border-color .2s,transform .2s; }

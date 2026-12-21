@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
-import { SectionLabel } from '../components/Site';
 
 export const useProducts = () => {
   const [products, setProducts] = useState([]);
@@ -20,8 +19,6 @@ export const ProductGrid = ({ onLead, detailed = false, filter = 'all' }) => {
   if (loading) return <div className="catalog-loading" data-testid="products-loading">Загружаем ассортимент…</div>;
   return <div className={`product-grid ${detailed ? 'catalog-grid' : ''}`} data-testid="product-grid">{products.filter(p => filter === 'all' || p.category === filter).map(product => <ProductCard key={product.id} product={product} onLead={onLead} detailed={detailed}/>)}</div>;
 };
-
-export const CatalogPreview = ({ onLead }) => <section className="catalog-preview section-space" id="products"><div className="container"><SectionLabel number="02">КАТАЛОГ ПРОДУКЦИИ</SectionLabel><div className="section-heading-row"><div><h2 className="section-title">Разнообразие японской лапши</h2><p className="section-description">Разные характеры. Одна страсть к настоящему вкусу.</p></div><Link to="/catalog" className="outline-button" data-testid="full-catalog-button">Весь каталог <ArrowUpRight size={17}/></Link></div><ProductGrid onLead={onLead}/><p className="imagery-note">Фотографии — примеры подачи. Мы производим лапшу, а вы создаёте свои блюда.</p></div></section>;
 
 export default function Catalog({ onLead }) {
   const [filter, setFilter] = useState('all');

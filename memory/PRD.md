@@ -54,3 +54,8 @@ Future suggestion (not approved): chef tasting/sample request workflow.
 ## 2026-12-21 — User logo + prices
 - User's own logo (public asset URL, LOGO_URL in Site.jsx) placed left of hero "Ramen Dealers south" lettering; header shows logo + "RAMEN DEALERS / SOUTH" (hidden at top of home, appears on scroll); footer shows "RAMEN DEALERS SOUTH".
 - Clicking bowls (home) and catalog images no longer opens lead form; toggles price badge "350 ₽ / 1 кг" (price/unit in backend/catalog.py). "Запросить условия" on catalog page still opens form.
+
+## 2026-12-21 — Hover/hold prices, wholesale, order, socials
+- Price overlay shows only while hovering (desktop) or holding finger (mobile): 350 ₽ за 1 кг + "от 50 кг: 300 ₽/кг" (300 is a placeholder default — confirm with user). "Заказать" opens form with noodle preselected (inside overlay on desktop, under bowl name on touch). Hint "Наведите/Зажмите тарелку…" + pulsing ₽ badges.
+- Footer socials: Telegram, Max, WhatsApp (links are PLACEHOLDERS t.me/, max.ru/, wa.me/). VK & YouTube removed.
+- Tested: iteration_2 — backend 22/22, frontend 100%.

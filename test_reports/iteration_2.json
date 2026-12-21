@@ -1,0 +1,31 @@
+{
+  "summary": "Tested the new hover/press price feature, ordering from the price card, the hints, the footer socials, and regressions. Backend pytest: 22/22 passed (a new pricing test added). One admin pagination test failed once and passed when rerun. Desktop 1440 home: on all 4 bowls the price is hidden before hover, shows on hover ('350 ₽ | за 1 кг | от 50 кг: 300 ₽/кг | Заказать') and hides again when the mouse leaves. Clicking the bowl itself opens no dialog. product-order-soba opens lead-dialog with 'Вас интересует: Соба'. home-price-hint shows the hover text and touch-order buttons are hidden on desktop. Mobile 390 (hasTouch/isMobile, hover:none true): the hint switches to 'Зажмите тарелку, чтобы увидеть цену'. touchstart adds is-pressed and shows the price; touchend hides it. contextmenu is preventDefault'ed. Tapping a bowl opens no dialog. All 4 product-touch-order buttons are visible and product-touch-order-egg opens the dialog with 'Яичная лапша'. No horizontal overflow. /catalog desktop: catalog-price-hint shows, hover shows and hides the price, product-order-ramen preselects Рамен, and 'Запросить условия' (udon) still preselects Удон. /catalog mobile: press shows and touchend hides the price. Footer has telegram (t.me), max (max.ru) and whatsapp (wa.me) and no VK/YouTube. Regression: header and hero logo show. A full lead submit from the price card gave lead-success; the lead was saved in Mongo with product=ramen and notification_status=accepted, then deleted by _id. No console errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PriceOverlay after dialog close", "issue": "After Esc closes the dialog, focus goes back to the product-order button inside the overlay. The :has(:focus-visible) rule then keeps that bowl's price card open after the mouse moves away, until the user clicks elsewhere. Cosmetic.", "selector": ".rd-press:has(:focus-visible) .rd-price", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Price overlay (home + catalog)", "issues": ["'за 1 кг' <small> renders at about 10.4px in #cfcfcf. This is hard to read, especially in the large /catalog overlay. Suggest at least 12-13px."]},
+      {"screen": "Mobile price overlay", "issues": ["The 'Заказать' button inside the press overlay cannot be used on touch, because releasing the finger hides it. The separate product-touch-order button covers this, so the inner button is just visual noise on mobile. It could be hidden under hover:none."]},
+      {"screen": "/catalog mobile", "issues": ["product-touch-order is hidden on detailed cards by design. Ordering on mobile is through 'Запросить условия' only, which works."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_public_api.py", "/app/backend/tests/test_authz_admin.py", "/app/backend/tests/test_leads_mocked.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional: raise the size of the 'за {unit}' text in .rd-price small to at least 12px",
+    "Optional: hide .rd-price-order under @media (hover:none), or blur focus on dialog close so the overlay does not stay open"
+  ],
+  "critical_code_review_comments": [
+    "usePress has no onTouchMove handler, so scrolling a finger off a bowl keeps it pressed until touchend or touchcancel. Acceptable.",
+    "The Home Bowl and Catalog ProductCard duplicate the press and overlay wiring. Small, but a shared PressVisual component would remove it."
+  ],
+  "updated_files": ["/app/backend/tests/test_public_api.py (added test_products_pricing)"],
+  "success_rate": {"backend": "100% (22/22; 1 flaky test passed on rerun)", "frontend": "100% functional"},
+  "flaky_tests": ["test_authz_admin.py::TestAdminLeads::test_list_search_filter_pagination failed in 1 of 2 runs, likely because other leads change in the DB at the same time"],
+  "seed_data_creation": "1 TEST_ lead (TEST_QA_1797872990) was created through the UI and deleted by _id",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Touch testing: new_context(has_touch=True, is_mobile=True), then dispatch_event('touchstart'/'touchend') on product-card-{id} or product-image-{id}. Screenshots from extra contexts are saved under /app/.screenshots. Rate limit is 5 leads per 10 min per IP."
+}

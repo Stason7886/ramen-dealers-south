@@ -24,6 +24,14 @@ class TestPublic:
         cats = {p["id"]: p["category"] for p in data["products"]}
         assert cats["ramen"] == cats["udon"] == "Пшеничная лапша" and cats["soba"] == "Гречневая лапша" and cats["egg"] == "Яичная лапша"
 
+    # Pricing fields shown in hover/press overlay
+    def test_products_pricing(self):
+        data = requests.get(f"{BASE_URL}/api/products", timeout=15).json()
+        for p in data["products"]:
+            assert p["price"] == 350 and p["unit"] == "1 кг"
+            assert p["wholesale_price"] == 300 and p["wholesale_from"] == "от 50 кг"
+
+
     def test_clerk_config_only_publishable(self):
         r = requests.get(f"{BASE_URL}/api/clerk/config", timeout=15)
         data = r.json()

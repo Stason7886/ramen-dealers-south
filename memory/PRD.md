@@ -76,3 +76,6 @@ Future suggestion (not approved): chef tasting/sample request workflow.
 
 ## 2026-12-21 — Hero photo
 - Hero now uses user's ramen photo (src/assets/rd_hero_photo.webp) + CSS red sun (screen blend) + sakura branches. docs/ rebuilt.
+
+## 2026-12-21 — Steam + Japanese house
+- Hero photo composited onto blurred Japanese house interior (shoji, red lantern); CSS red sun removed. 4 animated steam wisps (.rd-steam-wrap). docs/ rebuilt.

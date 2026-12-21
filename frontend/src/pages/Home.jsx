@@ -5,7 +5,7 @@ import { useProducts, usePress, PriceOverlay, PriceHint } from './Catalog';
 import { LOGO_URL } from '../components/Site';
 
 const Hero = () => <section className="rd-hero" data-testid="hero-section">
-  <div className="rd-hero-art" role="img" aria-label="Горячий рамен на столе в традиционном японском доме, лапшу поднимают палочками"/>
+  <div className="rd-hero-art" role="img" aria-label="Горячий рамен на столе в традиционном японском доме, лапшу поднимают палочками"><div className="rd-hero-frame"><span className="rd-lantern" aria-hidden="true" data-testid="hero-lantern"/></div></div>
   <div className="rd-hero-sakura rd-hero-sakura-r" aria-hidden="true"/><div className="rd-hero-sakura rd-hero-sakura-l" aria-hidden="true"/>
   <div className="rd-steam-wrap" aria-hidden="true"><i className="rd-steam"/><i className="rd-steam"/><i className="rd-steam"/><i className="rd-steam"/></div>
   <div className="rd-hero-content">

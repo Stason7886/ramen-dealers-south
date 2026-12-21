@@ -1,0 +1,29 @@
+{
+  "summary": "Mobile (390x844, 360x780, isMobile+hasTouch) + desktop 1440 regression on preview, plus static build checks. PREVIEW: header brand logo visible at top (opacity 1, naturalWidth 1295) and after scroll; hero logo loaded; no horizontal overflow (scrollWidth==clientWidth); .rd-partner-brush absent; hands photo + label/heading/text + partnership-lead-button shown; button opens lead-dialog. Sections hero/production/catalog (price hint + Заказать buttons)/about/partnership/footer show no cut or overlapping text. Desktop: brand hidden at top (opacity 0) and shown after scroll; partnership order is text(x=122) -> button(x=594) -> hands(x=834). BUGS: (1) the claimed fix for the merged words was NOT applied: on mobile the <br/> is hidden and there was no space next to it, so the text read 'магазинови дистрибьюторов'. Fixed by tester in Home.jsx and verified. (2) CRITICAL: the static GitHub Pages build in /app/docs (built 18:09) is OLDER than the source (Landing.css modified 18:21). Its JS still renders the red .rd-partner-brush banner, and on mobile the header brand still has opacity 0 at the top of home. Verified by serving /app/docs at localhost:8091/ramen-dealers-south/ and /tmp/ghsite at localhost:8090; both are out of date. The user's phone (GitHub Pages) will still show the old bugs until the site is rebuilt and redeployed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Partnership text (mobile)", "issue": "'магазинови' merged: the hidden <br/> had no adjacent space. FIXED by tester: added {' '} before <br/>", "selector": "[data-testid=partnership-section] .rd-copy", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Static GitHub Pages build (/app/docs and /tmp/ghsite)", "issue": "The build is out of date: it still contains the rd-partner-brush red banner, and the header brand has opacity 0 at the top of home on mobile. It does not reflect the current Landing.css/Home.jsx.", "affected_selectors": [".rd-partner-brush", "[data-testid=header-logo]"]}
+    ],
+    "design_issues": [
+      {"screen": "Lead dialog (mobile)", "issues": ["'Тип бизнеса' uses a native <select> (minor, pre-existing)"]},
+      {"screen": "Landing.css @media 900px", "issues": ["The .rd-header-inner height is declared twice (120px, then 84px). The first rule is dead code."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Rebuild the static site AFTER the latest source changes (including the tester's Home.jsx space fix), copy it to /app/docs and /tmp/ghsite/ramen-dealers-south, then push to GitHub Pages. Verify that grep 'rd-partner-brush' in docs/static/js/main*.js returns nothing.",
+    "Remove the duplicate .rd-header-inner height:120px rule in the 900px media block"
+  ],
+  "critical_code_review_comments": ["Hiding <br> with CSS requires explicit whitespace in JSX. Check other places where br display:none is used."],
+  "updated_files": ["/app/frontend/src/pages/Home.jsx"],
+  "success_rate": {"backend": "N/A", "frontend": "80% (preview passes after the fix; static build is out of date)"},
+  "seed_data_creation": "none",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "localhost:8090 serves /tmp/ghsite (old copy). The tester also started localhost:8091 serving /app/docs via the symlink /tmp/docsite/ramen-dealers-south. Check that brand opacity is 1 at the top on mobile and that .rd-partner-brush is absent on both.",
+  "rca of the issue": "The user sees the old layout because the static build was produced before the final CSS edits (docs 18:09 vs Landing.css 18:21), so the JS bundle still contains the old Partnership markup. The merged word comes from 'магазинов<br/>и' combined with '.rd-partner-text .rd-copy br {display:none}'."
+}

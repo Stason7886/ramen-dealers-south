@@ -172,7 +172,7 @@
   .rd-burger { display:block; }
   .rd-home-header.is-top .rd-brand { opacity:1; pointer-events:auto; transform:none; }
   .rd-home-header.is-top { background:linear-gradient(180deg,rgba(5,5,5,.85),transparent); }
-  .rd-header-inner { height:120px; padding:0 22px; }
+  .rd-header-inner { padding:0 22px; }
   .is-solid .rd-header-inner { height:84px; }
   .rd-header-inner { height:84px; }
   .rd-brand img { height:58px; width:28px; }

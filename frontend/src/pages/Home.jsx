@@ -73,7 +73,7 @@ const Partnership = ({ onLead }) => <section className="rd-band rd-partner" id="
   <div className="rd-partner-text">
     <span className="rd-label">Сотрудничество</span>
     <h2>Выгодные условия<br/>для вашего бизнеса</h2>
-    <p className="rd-copy">Поставки для ресторанов, кафе, магазинов<br/>и дистрибьюторов по всей России.</p>
+    <p className="rd-copy">Поставки для ресторанов, кафе, магазинов{' '}<br/>и дистрибьюторов по всей России.</p>
   </div>
   <button className="rd-pill rd-partner-cta" onClick={() => onLead()} data-testid="partnership-lead-button">Стать партнёром <ArrowRight/></button>
   <div className="rd-partner-img" role="img" aria-label="Руки повара посыпают мукой свежую лапшу"/>

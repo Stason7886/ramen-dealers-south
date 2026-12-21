@@ -9,10 +9,10 @@ export const useProducts = () => ({ products: PRODUCT_LIST, error: false, loadin
 
 export const usePress = () => {
   const [pressed, setPressed] = useState(false);
-  const [docked, setDocked] = useState(false);
-  const on = (e) => { setDocked(e.currentTarget.getBoundingClientRect().top < 220); setPressed(true); };
+  const [docked, setDocked] = useState(null);
+  const on = (e) => { const r = e.currentTarget.getBoundingClientRect(); setDocked(r.top < 220 ? `${r.left + r.width / 2}px` : null); setPressed(true); };
   const off = () => setPressed(false);
-  return { pressed: pressed ? `is-pressed${docked ? ' is-docked' : ''}` : '', handlers: { onTouchStart: on, onTouchEnd: off, onTouchCancel: off, onContextMenu: (e) => e.preventDefault() } };
+  return { pressed: pressed ? `is-pressed${docked ? ' is-docked' : ''}` : '', handlers: { style: docked ? { '--cx': docked } : undefined, onTouchStart: on, onTouchEnd: off, onTouchCancel: off, onContextMenu: (e) => e.preventDefault() } };
 };
 
 export const PriceOverlay = ({ product, onLead }) => <span className="rd-price" data-testid={`product-price-${product.id}`}><b>{product.price} ₽</b><small>за {product.unit}</small><span className="rd-price-opt" data-testid={`product-wholesale-${product.id}`}>{product.wholesale_from}: <b>{product.wholesale_price} ₽</b>/кг</span><button className="rd-price-order" onClick={(e) => { e.stopPropagation(); onLead(product.id); }} data-testid={`product-order-${product.id}`}>Заказать</button></span>;

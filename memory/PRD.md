@@ -69,3 +69,7 @@ Future suggestion (not approved): chef tasting/sample request workflow.
 
 ## 2026-12-21 — Mobile fixes
 - Mobile header always shows logo + RAMEN DEALERS/SOUTH (was hidden at top). Red brush partnership banner removed; mobile partnership = hands photo + text + "Стать партнёром". docs/ rebuilt. Tested iteration_4/5.
+
+## 2026-12-21 — Yandex logo + touch price bubble
+- Logo self-hosted: public/images/brand_logo.png (+webp), LOGO_URL uses PUBLIC_URL (external CDN URL didn't show in Yandex Browser).
+- Touch: price bubble pops ABOVE the held bowl with arrow; if bowl near top (<220px) it docks fixed under header, centred on the bowl (--cx). Tested iteration_6 (62/62). docs/ rebuilt.

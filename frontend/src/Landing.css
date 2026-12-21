@@ -267,7 +267,7 @@
   .rd-press .rd-price::after { content:''; position:absolute; left:50%; bottom:-9px; width:16px; height:16px; background:rgba(8,8,8,.95); border-right:2px solid var(--rd-red); border-bottom:2px solid var(--rd-red); transform:translateX(-50%) rotate(45deg); }
   .rd-press.is-pressed .rd-price { transform:translate(-50%,0) scale(1); }
   .rd-press.is-pressed img { filter:brightness(.75); }
-  .rd-press.is-docked .rd-price { position:fixed; top:96px; bottom:auto; z-index:60; transform:translate(-50%,0) scale(1); }
+  .rd-press.is-docked .rd-price { position:fixed; top:96px; bottom:auto; left:clamp(80px,var(--cx),calc(100vw - 80px)); z-index:60; transform:translate(-50%,0) scale(1); }
   .rd-press.is-docked .rd-price::after { display:none; }
   .hint-hover { display:none; } .hint-touch { display:inline; }
   .rd-touch-order { display:inline-block; } .rd-price-order { display:none; }

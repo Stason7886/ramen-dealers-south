@@ -1,0 +1,20 @@
+{
+  "summary": "Frontend only. Ran on mobile 390x844 (isMobile, hasTouch, Yandex Browser user agent) against both the preview and the static build at localhost:8090/ramen-dealers-south. Ran desktop 1440 against the preview. 62/62 automated checks passed. LOGO: the header, hero and footer logos all load from /images/brand_logo.png (complete, naturalWidth 306) on both sites, and the static bundle points at brand_logo.png. HOME TOUCH: tested product-card-{ramen,udon,soba,egg} with the bowl in the middle of the screen and near the top. Middle: the bubble's bottom edge is above the bowl image top, it is inside the viewport and below the header (bottom 84px), elementFromPoint finds the bubble, and it has an arrow. Near top: the 'is-docked' class is set, the bubble is position:fixed at top 96px, fully visible and not under the header. touchend sets visibility to hidden every time. product-touch-order-soba opens lead-dialog with 'Вас интересует: Соба'. CATALOG: product-image-{id} passed the same middle and top checks on the preview and on the static build (reached through full-catalog-button, because python http.server has no SPA fallback). product-request-udon opens the dialog with Удон preselected. product-touch-order-* is hidden on detailed catalog cards (.detailed .rd-touch-order display:none) by design. DESKTOP 1440: hovering ramen and egg shows the bubble centered over the bowl (center offsets under 6px horizontally and under 20px vertically). product-order-egg opens the dialog. Touch-order buttons are hidden on desktop. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mobile home/catalog, docked bubble (bowl near top)", "issues": ["The docked bubble uses position:fixed with left:50%, so it is always centered on the viewport, not on the pressed bowl. When the left-column bowl (ramen/soba) is pressed, the bubble sits between the two columns and mostly over the right bowl (udon). Because the docked bubble has no arrow, it is unclear which bowl the price belongs to. Suggested fix: in usePress, save rect.left+rect.width/2 and set it as an inline CSS variable (e.g. style={{'--px': cx+'px'}}), then use left:var(--px) clamped to the viewport in .is-docked .rd-price. This is minor; the price is fully visible."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": ["Optional/minor: center the docked (fixed) price bubble horizontally on the pressed bowl instead of the viewport center."],
+  "critical_code_review_comments": ["usePress checks 'docked' only on touchstart; if the user scrolls while holding, the docked bubble stays fixed. This is acceptable because touchend/touchcancel hide it."],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100% (62/62 checks); 1 minor design note"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Simulate a press with dispatch_event touchstart/touchend. Docked mode triggers when the bowl rect.top < 220. Serve the static build with cd /tmp/ghsite && python3 -m http.server 8090; /catalog does not load directly there (no 404.html fallback in http.server), so navigate through full-catalog-button. The lead form was only opened; nothing was submitted."
+}

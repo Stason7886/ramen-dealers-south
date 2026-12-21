@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Gem, Leaf, Cog, Handshake } from 'lucide-react';
+import { ArrowRight, Gem, Leaf, Cog } from 'lucide-react';
 import { useProducts, usePress, PriceOverlay, PriceHint } from './Catalog';
 import { LOGO_URL } from '../components/Site';
 
@@ -77,10 +77,6 @@ const Partnership = ({ onLead }) => <section className="rd-band rd-partner" id="
   </div>
   <button className="rd-pill rd-partner-cta" onClick={() => onLead()} data-testid="partnership-lead-button">Стать партнёром <ArrowRight/></button>
   <div className="rd-partner-img" role="img" aria-label="Руки повара посыпают мукой свежую лапшу"/>
-  <div className="rd-partner-mobile">
-    <div className="rd-partner-brush"><Handshake strokeWidth={1.5}/><div><strong>Сотрудничество</strong><span>Выгодные условия<br/>для вашего бизнеса</span></div></div>
-    <button className="rd-pill" onClick={() => onLead()} data-testid="partnership-mobile-lead-button">Стать партнёром <ArrowRight/></button>
-  </div>
 </section>;
 
 export default function Home({ onLead }) {

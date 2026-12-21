@@ -53,7 +53,11 @@
 
 /* Hero */
 .rd-hero { position:relative; min-height:clamp(640px,56vw,920px); display:flex; align-items:center; overflow:hidden; background:#050505; }
-.rd-hero-art { position:absolute; inset:0; background:url(./assets/rd_hero.webp) right center/cover no-repeat; animation:rdZoom 16s ease-out both; }
+.rd-hero-art { position:absolute; inset:0; background:url(./assets/rd_hero_photo.webp) right center/cover no-repeat; animation:rdZoom 16s ease-out both; }
+.rd-hero-sun { position:absolute; z-index:1; left:45%; top:9%; width:clamp(260px,21vw,400px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#d8231a 0 58%,rgba(216,35,26,.45) 60%,rgba(216,35,26,.12) 64%,transparent 70%); mix-blend-mode:screen; -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 98%); mask-image:linear-gradient(180deg,#000 70%,transparent 98%); opacity:.85; animation:rdIn 1.4s .2s both; pointer-events:none; }
+.rd-hero-sakura { position:absolute; z-index:1; top:-20px; width:clamp(200px,20vw,330px); height:clamp(300px,34vw,520px); background:url(./assets/rd_sakura.webp) right top/cover no-repeat; mix-blend-mode:lighten; pointer-events:none; animation:rdSway 9s ease-in-out infinite alternate; }
+.rd-hero-sakura-r { right:0; transform-origin:right top; }
+.rd-hero-sakura-l { left:0; transform:scaleX(-1); transform-origin:left top; width:clamp(160px,15vw,260px); opacity:.8; animation:none; }
 .rd-hero::before { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,rgba(5,5,5,.78) 0%,rgba(5,5,5,.45) 32%,transparent 58%),linear-gradient(180deg,rgba(5,5,5,.55),transparent 22%); }
 .rd-hero::after { content:''; position:absolute; inset:auto 0 0; height:180px; z-index:1; background:var(--rd-waves) 0 100%/72px 36px; -webkit-mask-image:linear-gradient(90deg,#000,transparent 38%); mask-image:linear-gradient(90deg,#000,transparent 38%); opacity:.9; }
 .rd-hero-vertical { position:absolute; z-index:2; left:var(--px); top:calc(50% - 120px); display:flex; flex-direction:column; align-items:center; gap:20px; animation:rdIn 1s .2s both; }
@@ -181,7 +185,9 @@
   .rd-hero-brand { gap:14px; }
   .rd-hero-content .rd-hero-sub,.rd-hero-content .rd-brush { margin-left:0; }
   .rd-hero { min-height:clamp(600px,150vw,760px); align-items:flex-start; }
-  .rd-hero-art { background-position:62% 100%; background-size:auto 60%; }
+  .rd-hero-art { background-position:72% 100%; background-size:auto 54%; }
+  .rd-hero-sun,.rd-hero-sakura-l { display:none; }
+  .rd-hero-sakura-r { width:120px; height:220px; top:auto; bottom:30%; opacity:.8; }
   .rd-hero::before { background:linear-gradient(180deg,rgba(5,5,5,.6),rgba(5,5,5,.2) 40%,transparent 60%),linear-gradient(90deg,rgba(5,5,5,.6),transparent 70%); }
   .rd-hero::after { height:110px; }
   .rd-hero-vertical { display:none; }

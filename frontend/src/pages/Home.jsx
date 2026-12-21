@@ -33,7 +33,7 @@ const Production = () => {
 
 const Bowl = ({ product, onLead }) => {
   const { pressed, handlers } = usePress();
-  return <div className="rd-bowl"><div className={`rd-bowl-visual rd-press ${pressed ? 'is-pressed' : ''}`} tabIndex={0} {...handlers} aria-label={`${product.name}: цена ${product.price} ₽ за ${product.unit}`} data-testid={`product-card-${product.id}`}><img src={product.image} alt={product.name} loading="lazy" draggable="false"/><span className="rd-bowl-badge rd-hint-dot" aria-hidden="true">₽</span><PriceOverlay product={product} onLead={onLead}/></div><span className="rd-bowl-name">{product.name}</span><button className="rd-touch-order" onClick={() => onLead(product.id)} data-testid={`product-touch-order-${product.id}`}>Заказать</button></div>;
+  return <div className="rd-bowl"><div className={`rd-bowl-visual rd-press ${pressed}`} tabIndex={0} {...handlers} aria-label={`${product.name}: цена ${product.price} ₽ за ${product.unit}`} data-testid={`product-card-${product.id}`}><img src={product.image} alt={product.name} loading="lazy" draggable="false"/><span className="rd-bowl-badge rd-hint-dot" aria-hidden="true">₽</span><PriceOverlay product={product} onLead={onLead}/></div><span className="rd-bowl-name">{product.name}</span><button className="rd-touch-order" onClick={() => onLead(product.id)} data-testid={`product-touch-order-${product.id}`}>Заказать</button></div>;
 };
 
 const Bowls = ({ onLead }) => {

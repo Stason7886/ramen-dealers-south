@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, X, Lock } from 'lucide-react';
 
-export const LOGO_URL = 'https://customer-assets-gfyr7b9c.emergentagent.net/job_design-to-site-41--5zpnnxwa/artifacts/2fc294a95180bb21_ramen_dealers_logo_white.webp';
+export const LOGO_URL = `${process.env.PUBLIC_URL}/images/brand_logo.png`;
 
 export const Brand = () => <Link className="rd-brand" to="/" aria-label="Ramen Dealers South — главная" data-testid="header-logo"><img src={LOGO_URL} alt="Ramen Dealers"/><span className="rd-brand-name">RAMEN DEALERS<small>SOUTH</small></span></Link>;
 

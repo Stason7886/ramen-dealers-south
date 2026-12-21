@@ -1,0 +1,14 @@
+{
+  "summary": "Retested the static GitHub Pages build served at http://localhost:8090/ramen-dealers-south/ (/tmp/ghsite, same as /app/docs; diff -rq showed no differences). Everything passed on mobile 390x844 and 360x780 (isMobile, hasTouch) and on desktop 1440. Mobile: header logo (data-testid=header-logo) is at opacity 1 and visible both at the top of the page and after scrolling. All images load, including the hero logo. There are no .rd-partner-brush elements. The partnership section shows the hands photo (rd_hands.webp background), the heading, and the text 'магазинов и дистрибьюторов' with the space. partnership-lead-button opens lead-dialog. scrollWidth equals the viewport width (no horizontal overflow). There are no page errors. The overlap check flagged only decorative elements (kanji 品質 over the image, '*' markers) and no real overlapping text. Desktop 1440: header-logo has opacity 0 and pointer-events none at the top, and opacity 1 and pointer-events auto after scrolling. Partnership layout is text on the left, the 'Стать партнёром' button in the middle and the hands photo on the right.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The static build in /app/docs matches the current source (stale-build issue from iteration_4 is resolved). Serve it with: cd /tmp/ghsite && python3 -m http.server 8090. The lead dialog was only opened; no form was submitted."
+}

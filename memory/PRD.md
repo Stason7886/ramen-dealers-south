@@ -66,3 +66,6 @@ Future suggestion (not approved): chef tasting/sample request workflow.
 - Rebuild command: cd frontend && PUBLIC_URL=/ramen-dealers-south BUILD_PATH=/tmp/ghbuild GENERATE_SOURCEMAP=false yarn build, copy to /app/docs + 404.html + .nojekyll.
 - TODO: after Emergent deploy, rebuild docs with REACT_APP_BACKEND_URL=<production URL> (currently preview URL baked in).
 - Tested: iteration_3 passed.
+
+## 2026-12-21 — Mobile fixes
+- Mobile header always shows logo + RAMEN DEALERS/SOUTH (was hidden at top). Red brush partnership banner removed; mobile partnership = hands photo + text + "Стать партнёром". docs/ rebuilt. Tested iteration_4/5.

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Gem, Leaf, Cog, Handshake } from 'lucide-react';
-import { useProducts } from './Catalog';
+import { useProducts, usePress, PriceOverlay, PriceHint } from './Catalog';
 import { LOGO_URL } from '../components/Site';
 
 const Hero = () => <section className="rd-hero" data-testid="hero-section">
@@ -31,27 +31,26 @@ const Production = () => {
   </section>;
 };
 
-const Price = ({ product }) => <span className="rd-price" data-testid={`product-price-${product.id}`}><b>{product.price} ₽</b> / {product.unit}</span>;
-
-const Bowl = ({ product }) => {
-  const [open, setOpen] = useState(false);
-  return <button className={`rd-bowl ${open ? 'is-open' : ''}`} onClick={() => setOpen(!open)} aria-pressed={open} aria-label={`${product.name}: показать цену`} data-testid={`product-card-${product.id}`}><span className="rd-bowl-visual"><img src={product.image} alt={product.name} loading="lazy"/>{open && <Price product={product}/>}</span><span className="rd-bowl-name">{product.name}</span></button>;
+const Bowl = ({ product, onLead }) => {
+  const { pressed, handlers } = usePress();
+  return <div className="rd-bowl"><div className={`rd-bowl-visual rd-press ${pressed ? 'is-pressed' : ''}`} tabIndex={0} {...handlers} aria-label={`${product.name}: цена ${product.price} ₽ за ${product.unit}`} data-testid={`product-card-${product.id}`}><img src={product.image} alt={product.name} loading="lazy" draggable="false"/><span className="rd-bowl-badge rd-hint-dot" aria-hidden="true">₽</span><PriceOverlay product={product} onLead={onLead}/></div><span className="rd-bowl-name">{product.name}</span><button className="rd-touch-order" onClick={() => onLead(product.id)} data-testid={`product-touch-order-${product.id}`}>Заказать</button></div>;
 };
 
-const Bowls = () => {
+const Bowls = ({ onLead }) => {
   const { products, error, loading, load } = useProducts();
   if (error) return <div className="rd-bowls-error" role="alert" data-testid="products-error">Не удалось загрузить каталог. <button className="rd-pill rd-pill-sm" onClick={load} data-testid="products-retry-button">Повторить <ArrowRight/></button></div>;
-  return <div className="rd-bowls" data-testid="product-grid">{loading ? [0, 1, 2, 3].map(i => <div className="rd-bowl is-loading" key={i}/>) : products.map(p => <Bowl key={p.id} product={p}/>)}</div>;
+  return <div className="rd-bowls" data-testid="product-grid">{loading ? [0, 1, 2, 3].map(i => <div className="rd-bowl is-loading" key={i}/>) : products.map(p => <Bowl key={p.id} product={p} onLead={onLead}/>)}</div>;
 };
 
-const CatalogBand = () => <section className="rd-band rd-catalog" id="products" data-testid="catalog-section">
+const CatalogBand = ({ onLead }) => <section className="rd-band rd-catalog" id="products" data-testid="catalog-section">
   <div className="rd-catalog-text">
     <span className="rd-label">Каталог продукции</span>
     <h2>Разнообразие<br/>японской лапши</h2>
     <p className="rd-copy">Рамен, удон, соба и другие виды лапши<br/>для ресторанов, кафе и домашней кухни.</p>
+    <PriceHint testid="home-price-hint"/>
     <Link to="/catalog" className="rd-pill rd-pill-sm" data-testid="full-catalog-button">Весь каталог <ArrowRight/></Link>
   </div>
-  <Bowls/>
+  <Bowls onLead={onLead}/>
   <div className="rd-catalog-sakura" aria-hidden="true"/>
 </section>;
 
@@ -91,5 +90,5 @@ export default function Home({ onLead }) {
     nodes.forEach(n => { n.classList.add('rd-reveal'); observer.observe(n); });
     return () => observer.disconnect();
   }, []);
-  return <main className="rd-home"><Hero/><Production/><CatalogBand/><About/><Partnership onLead={onLead}/></main>;
+  return <main className="rd-home"><Hero/><Production/><CatalogBand onLead={onLead}/><About/><Partnership onLead={onLead}/></main>;
 }

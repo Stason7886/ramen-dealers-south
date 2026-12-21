@@ -32,9 +32,9 @@ export const Header = ({ onLead }) => {
 };
 
 const Telegram = () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.7c-1.1.4-1 1.9.1 2.2l4.5 1.4 1.7 5.4c.3.9 1.4 1.1 2 .4l2.5-2.4 4.7 3.4c.8.6 1.9.1 2.1-.8l3-14.6c.2-1.1-.9-2-2.1-1.5ZM9.6 14.2l8.6-7.4-7 8.6-.3 3-1.3-4.2Z"/></svg>;
-const VK = () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 18.5C6.4 18.5 2.7 14.1 2.5 6.8h3.2c.1 5.4 2.5 7.6 4.4 8.1V6.8h3v4.6c1.9-.2 3.8-2.3 4.5-4.6h3c-.5 2.9-2.6 5-4.1 5.8 1.5.7 3.9 2.5 4.8 5.9h-3.3c-.7-2.2-2.5-3.9-4.9-4.2v4.2h-.3Z"/></svg>;
-const YouTube = () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12c0 1.6.1 3.2.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8ZM9.8 15.3V8.7l5.8 3.3-5.8 3.3Z"/></svg>;
-const SOCIALS = [['Telegram', 'https://t.me/', Telegram], ['ВКонтакте', 'https://vk.com/', VK], ['YouTube', 'https://youtube.com/', YouTube]];
+const Max = () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8C6.4 1.8 2 6.2 2 11.6c0 2.5.9 4.7 2.4 6.4l-.9 3.6c-.1.5.4.9.8.7l3.6-1.6c1.3.5 2.6.8 4.1.8 5.6 0 10-4.4 10-9.9S17.6 1.8 12 1.8Zm4.6 13.4h-1.8v-4.4l-2.1 3.2h-1.4l-2.1-3.2v4.4H7.4V7.8h1.7l2.9 4.4 2.9-4.4h1.7v7.4Z"/></svg>;
+const WhatsApp = () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.7-.3Z"/></svg>;
+const SOCIALS = [['Telegram', 'https://t.me/', Telegram, 'telegram'], ['Max', 'https://max.ru/', Max, 'max'], ['WhatsApp', 'https://wa.me/', WhatsApp, 'whatsapp']];
 
 export const Footer = ({ onLead }) => <footer className="rd-footer" id="contacts" data-testid="site-footer">
   <div className="rd-footer-inner">
@@ -42,7 +42,7 @@ export const Footer = ({ onLead }) => <footer className="rd-footer" id="contacts
     <span className="rd-vr" aria-hidden="true"/>
     <nav className="rd-footer-nav" aria-label="Навигация в подвале"><NavItems onLead={onLead} prefix="footer-nav" pathname=""/></nav>
     <span className="rd-vr" aria-hidden="true"/>
-    <div className="rd-socials">{SOCIALS.map(([name, href, Icon]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} data-testid={`social-${href.split('/')[2].split('.')[0]}`}><Icon/></a>)}</div>
+    <div className="rd-socials">{SOCIALS.map(([name, href, Icon, id]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} data-testid={`social-${id}`}><Icon/></a>)}</div>
     <div className="rd-footer-copy"><span>© {new Date().getFullYear()} Ramen Dealers. Все права защищены</span><span><Link to="/privacy" data-testid="privacy-link">Политика конфиденциальности</Link><Link to="/admin" aria-label="Вход для администратора" data-testid="admin-link"><Lock size={11}/></Link></span></div>
   </div>
 </footer>;

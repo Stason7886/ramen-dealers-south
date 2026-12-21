@@ -1,0 +1,200 @@
+{
+  "project_title": "Ramen Dealers South — сайт по макету Figma",
+  "app_type": "hybrid_fullstack",
+  "design_archetype": "Japanese Craft x Modern High-End B2B HoReCa",
+  "theme": "Dark",
+  "typography": {
+    "headings": {
+      "font_family": "Cinzel, Cormorant Garamond, 'Playfair Display', serif",
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "h4": "text-lg sm:text-xl font-medium"
+    },
+    "body": {
+      "font_family": "Inter, Manrope, -apple-system, sans-serif",
+      "classes": "text-zinc-300 text-sm sm:text-base leading-relaxed"
+    },
+    "labels_and_badges": {
+      "font_family": "'JetBrains Mono', 'IBM Plex Mono', monospace",
+      "classes": "uppercase tracking-[0.25em] text-xs font-semibold text-red-500"
+    },
+    "japanese_subtitles": {
+      "font_family": "'Noto Serif JP', serif",
+      "classes": "text-red-500/80 text-xs tracking-widest uppercase"
+    }
+  },
+  "colors": {
+    "background_deep": "#0a0a0c",
+    "background_surface": "#121216",
+    "background_elevated": "#1a1a22",
+    "accent_crimson": "#E61E2A",
+    "accent_crimson_hover": "#FF2D3B",
+    "accent_crimson_dark": "#8B0F17",
+    "accent_gold": "#C9A86A",
+    "border_subtle": "rgba(255, 255, 255, 0.08)",
+    "border_red": "rgba(230, 30, 42, 0.45)",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A1A1AA",
+    "text_muted": "#71717A",
+    "rules": [
+      "No solid transparent backgrounds for dropdowns, overlays, or floating headers.",
+      "Red is strictly reserved for primary CTAs, labels, stamps, and high-impact partnership highlights.",
+      "High contrast on all interactive states: hover buttons must be #FF2D3B or deep contrasting white."
+    ]
+  },
+  "visual_enhancers": {
+    "japanese_elements": [
+      "Traditional Hanko red seal stamps: square and circular badges with kanji (南 - South, 麺 - Noodles, 職人 - Artisan).",
+      "Watermark Kanji characters placed as background typography with opacity 0.04 to 0.08.",
+      "Japanese wave patterns (Seigaiha) subtly rendered as SVG masks or vector backdrops.",
+      "Sumi-e ink brushstroke effect under the lead generation banner title and CTA area.",
+      "Sakura branches rendered as refined crimson and white stencil vectors."
+    ],
+    "glassmorphism": "backdrop-blur-xl bg-[#0a0a0c]/85 border-b border-white/10 for header and sticky overlays.",
+    "buttons": "Pill-shaped with red 1.5px outline, subtle red glow on hover, and trailing arrow '→'."
+  },
+  "grids_and_layouts": {
+    "header": "Sticky top-0 z-50 h-20 px-6 lg:px-12 flex items-center justify-between border-b border-white/10",
+    "hero_section": "Asymmetric split layout: left column 60% with badge, H1, stats, primary CTA + sample request; right column 40% atmospheric dark scene with bowl, steam effect, and quality seal",
+    "catalog_grid": "2x2 product grid (grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10) for 4 authentic noodle varieties (Ramen, Udon, Soba, Egg Noodles)",
+    "partnership_panel": "Saturated red container (bg-gradient-to-r from-[#D01722] to-[#B3121D]) with handshake icon, special B2B tiers for HoReCa chains and craft ramen bars across Southern Russia",
+    "lead_cta_section": "Full-width dark container with brushstroke texture, multi-field B2B enquiry form (Name, Phone/WhatsApp, City/Restaurant name, Noodle preference, Volume)",
+    "admin_dashboard": "High density data-table and pipeline view with badge status controls (Новый, Образцы отправлены, Договор, Архив) and CSV export"
+  },
+  "motion": {
+    "library": "framer-motion (or CSS transitions)",
+    "rules": [
+      "Respect prefers-reduced-motion",
+      "Entrance stagger for catalog items: delayChildren 0.1s, stagger 0.08s",
+      "Hover effect on noodle cards: subtle translateY(-4px) and red border glow"
+    ]
+  },
+  "image_urls": {
+    "hero_ramen": {
+      "local_path": "/images/hero_ramen.jpg",
+      "remote_url": "https://images.unsplash.com/photo-1612927601601-6638404737ce?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
+      "description": "Steaming bowl of ramen noodles topped with a halved egg, chili, and scallions on black background",
+      "usage": "Hero section main featured food photography"
+    },
+    "hero_pagoda": {
+      "local_path": "/images/hero_pagoda.jpg",
+      "remote_url": "https://images.unsplash.com/photo-1545659705-c769b5c3d132?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
+      "description": "Traditional Japanese pagoda and dark tile roof architecture under moody clouds",
+      "usage": "Hero section and about section atmospheric backdrop overlay"
+    },
+    "catalog_ramen": {
+      "local_path": "/images/catalog_ramen.jpg",
+      "remote_url": "https://images.pexels.com/photos/31264126/pexels-photo-31264126.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Authentic Japanese Kansui ramen noodles with egg, narutomaki and chopsticks",
+      "usage": "Product Catalog card 1: Classic Ramen"
+    },
+    "catalog_udon": {
+      "local_path": "/images/catalog_udon.jpg",
+      "remote_url": "https://images.pexels.com/photos/31317028/pexels-photo-31317028.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Thick wheat udon bowl with rich broth and fresh toppings on dark surface",
+      "usage": "Product Catalog card 2: Thick Wheat Udon"
+    },
+    "catalog_soba": {
+      "local_path": "/images/catalog_soba.jpg",
+      "remote_url": "https://images.unsplash.com/photo-1784378578794-f973c7ad4a86?crop=entropy&cs=srgb&fm=jpg&w=940&q=85",
+      "description": "Artisan buckwheat soba noodles lifted with chopsticks over a dark bowl",
+      "usage": "Product Catalog card 3: Buckwheat Soba"
+    },
+    "factory_production": {
+      "local_path": "/images/factory_production.jpg",
+      "remote_url": "https://images.unsplash.com/photo-1611834094235-f5478935310b?crop=entropy&cs=srgb&fm=jpg&w=1000&q=85",
+      "description": "Fresh Japanese noodles drying on wooden poles inside factory production",
+      "usage": "Production & Quality assurance story section"
+    },
+    "factory_lines": {
+      "local_path": "/images/factory_lines.jpg",
+      "remote_url": "https://images.unsplash.com/photo-1611834094077-e07fbbd00d1b?crop=entropy&cs=srgb&fm=jpg&w=1000&q=85",
+      "description": "Precision pasta and noodle strands suspended in climate-controlled chamber",
+      "usage": "B2B Technology & Kansui standards section"
+    },
+    "workshop_interior": {
+      "local_path": "/images/workshop_interior.jpg",
+      "remote_url": "https://images.unsplash.com/photo-1776430889835-d929a692dd5a?crop=entropy&cs=srgb&fm=jpg&w=1000&q=85",
+      "description": "Clean Japanese noodle manufacturing facility with flour mixers and press rollers",
+      "usage": "HoReCa reliability, logistics and manufacturing capacity showcase"
+    }
+  },
+  "component_hierarchy": [
+    {
+      "component_name": "Navbar",
+      "path": "src/components/Navbar.js",
+      "purpose": "Brand logo with Hanko seal, desktop navigation, phone contact, sample CTA, and responsive mobile hamburger drawer"
+    },
+    {
+      "component_name": "HeroSection",
+      "path": "src/components/HeroSection.js",
+      "purpose": "High-impact visual intro with pagoda and ramen imagery, B2B value propositions, and dual pill action buttons"
+    },
+    {
+      "component_name": "CatalogSection",
+      "path": "src/components/CatalogSection.js",
+      "purpose": "2x2 responsive product grid showcasing Ramen, Udon, Soba, and Egg noodles with technical culinary specs (cooking time, elasticity, moisture)"
+    },
+    {
+      "component_name": "ProductionSpecs",
+      "path": "src/components/ProductionSpecs.js",
+      "purpose": "Japanese artisan production standards, Kansui water minerals, flour grading, and South Russia cold-chain delivery"
+    },
+    {
+      "component_name": "PartnershipPanel",
+      "path": "src/components/PartnershipPanel.js",
+      "purpose": "Vibrant saturated red panel with handshake icon, special terms for HoReCa chains, and free 5kg chef tasting pack trigger"
+    },
+    {
+      "component_name": "LeadModalAndForm",
+      "path": "src/components/LeadFormSection.js",
+      "purpose": "Brushstroke-styled B2B lead capture form with instant validation and Sonner notification"
+    },
+    {
+      "component_name": "AdminDashboard",
+      "path": "src/components/AdminDashboard.js",
+      "purpose": "Protected back-office dashboard for reviewing submitted wholesale enquiries, filtering by city, changing status, and exporting data"
+    }
+  ],
+  "accessibility_and_testing": {
+    "data_testid_requirements": [
+      "header-logo",
+      "nav-catalog-link",
+      "nav-production-link",
+      "nav-horeca-link",
+      "nav-contact-link",
+      "header-request-sample-button",
+      "mobile-menu-toggle-button",
+      "hero-primary-cta-button",
+      "hero-secondary-cta-button",
+      "catalog-item-ramen",
+      "catalog-item-udon",
+      "catalog-item-soba",
+      "catalog-item-egg",
+      "catalog-order-button-ramen",
+      "catalog-order-button-udon",
+      "catalog-order-button-soba",
+      "catalog-order-button-egg",
+      "lead-form-name-input",
+      "lead-form-phone-input",
+      "lead-form-city-input",
+      "lead-form-restaurant-input",
+      "lead-form-submit-button",
+      "admin-login-email-input",
+      "admin-login-password-input",
+      "admin-login-submit-button",
+      "admin-lead-status-select"
+    ]
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": {
+    "rules": [
+      "Avoid AI slop: do not use generic center-aligned layouts or standard gradients. Keep strong contrast between dark slate/black surfaces and razor-sharp crimson borders.",
+      "Never use emoji characters (🤖, 🧠, etc.) for UI icons. Use Lucide icons or custom SVG monograms (e.g., Handshake, Utensils, Award, MapPin, Phone).",
+      "Never use transparent backgrounds without blur or scrim on headers or floating surfaces.",
+      "Use Sonner for user notifications (e.g. 'Заявка успешно отправлена! Менеджер свяжется в течение 15 минут').",
+      "Save all components as .js / .jsx (not .tsx) as configured in this project.",
+      "Images are already downloaded under /app/frontend/public/images/ and accessible directly as /images/hero_ramen.jpg, /images/catalog_ramen.jpg, etc."
+    ]
+  }
+}

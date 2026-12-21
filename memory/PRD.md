@@ -1,0 +1,44 @@
+# Ramen Dealers South
+
+## Original request and approval
+User (Russian): «ты можешь написать сайт по макету из фигма?» Approved «Ramen Dealers South — сайт по макету». Continue approved MVP as requested «продолжим».
+Visual source: private image artifact d0ba9f0f-c47b-43b9-bf0e-016073584267, desktop/mobile Japanese noodle manufacturer concept.
+
+## MVP scope
+- Russian responsive landing, black/red/white, serif headings, Japanese motifs, ramen photography, section navigation.
+- Product catalog: ramen, udon, soba, egg noodles; business request per product.
+- Lead form: name, company, phone, email, business type, comment. Consent required. Mongo persistence.
+- Managed owner email notifications, sender Ramen Dealers. OWNER_EMAIL defaults to approved admin address (already configured).
+- Clerk managed email + Google authentication. Admin self-registers with verified ADMIN_EMAIL. No owner password seeded.
+- Private admin lead list/statuses: new, in_progress, closed. Backend authorization; Users role management per managed auth recipe.
+- Animations, mobile hamburger, mobile 2x2 catalog, red partnership panel.
+- Illustrative stock visuals and draft descriptive copy; do not invent real prices, specs, partner counts, shipping promises or contact details.
+
+## Architecture
+React 19 + React Router, Shadcn dialog, lucide, Sonner, Clerk. FastAPI + Motor MongoDB.
+All APIs /api and frontend REACT_APP_BACKEND_URL. DB via MONGO_URL + DB_NAME.
+Backend: server.py; clerk_auth.py; models.py; catalog.py; emailer.py; email_guard.py; authorization.py planned.
+Stock image assets downloaded by design agent to frontend/public/images; these are replaceable, not photos of the actual business.
+Design guidelines contain invented commercial metrics / changed statuses; DO NOT use those. Approved scope above is authoritative.
+
+## Implementation progress — 2026-12-21
+- Restored context, confirmed saved managed auth/mail configuration and admin/owner configuration.
+- Loaded auth, email, backend-authorization recipes. Integration tooling now available.
+- Design guidelines + 8 local imagery files prepared by design agent.
+- Backend implemented: catalog, validated/idempotent lead creation, Mongo persistence + rate limits, owner notification with acceptance/failure status; admin list/filter/search/pagination and status patch; roles Users endpoints.
+- Frontend implemented: complete responsive landing, catalog category filters, product-aware lead modal/success/error flows, private admin lead management, Users tab, Clerk Russian dark login/signup, draft data-information page.
+- Production frontend build passed; backend health and Clerk runtime config passed. One desktop smoke screenshot shows landing. Comprehensive testing_agent validation pending.
+- Stock photos are labeled illustrative; no business-specific price/spec/turnaround claims. Original source assets could not be recovered; replacement stock assets used instead of claiming generated assets.
+
+## Test plan
+1. Public API catalog and lead validation, persistence, duplicate submission, rate limits; real managed notification acceptance.
+2. Clerk anonymous 401 / member 403 / admin allowed; role downgrade and last-admin protection.
+3. Status edit persisted, list filtering/search/pagination, no private data accessible publicly.
+4. Desktop/mobile navigation, catalog filters, lead success/errors, auth UI and private dashboard.
+5. Frontend production build and testing_agent mandatory.
+
+## Prioritized backlog
+P0: finish/test approved MVP.
+P1 phase 2: separate company, production, contact pages; editable site content.
+P2 phase 3: store, cart, online payment, customer accounts. Deferred, do not implement in MVP.
+Future suggestion (not approved): chef tasting/sample request workflow.
